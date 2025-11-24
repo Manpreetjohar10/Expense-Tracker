@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Expense Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div>
+        <h1>Expense Tracker</h1>
+        <p class="subtitle">Track income, expenses & stay on top of your budget</p>
+      </div>
+      <div class="app-badge">
+        <span class="badge-label">Net Balance</span>
+        <span id="net-balance" class="badge-value">0.00</span>
+      </div>
+      <button id="theme-toggle">Toggle Theme</button>
+    </header>
+    <section class="summary-cards">
+      <div class="card income-card">
+        <h2>Total Income</h2>
+        <p id="total-income">0.00</p>
+      </div>
+      <div class="card expense-card">
+        <h2>Total Expenses</h2>
+        <p id="total-expense">0.00</p>
+      </div>
+      <div class="card neutral-card">
+        <h2>Transactions</h2>
+        <p id="transaction-count">0</p>
+      </div>
+    </section>
+    <section class="form-section">
+      <div class="form-header">
+        <h2>Add Transaction</h2>
+        <div class="type-toggle-group" id="type-toggle-group">
+          <button type="button" class="type-toggle active" data-type="income">Income</button>
+          <button type="button" class="type-toggle" data-type="expense">Expense</button>
+        </div>
+      </div>
+
+      <form id="transaction-form" novalidate>
+        <input type="hidden" id="transaction-type" value="income" />
+
+        <div class="form-grid">
+          <div class="form-control">
+            <label for="date">Date <span>*</span></label>
+            <input type="date" id="date" required />
+          </div>
+
+          <div class="form-control">
+            <label for="description">Description <span>*</span></label>
+            <input
+              type="text"
+              id="description"
+              placeholder="e.g. Salary, Grocery shopping"
+              required
+            />
+          </div>
+
+          <div class="form-control">
+            <label for="category">Category <span>*</span></label>
+            <select id="category">
+              <option value="">Select category</option>
+              <option value="Salary">Salary</option>
+              <option value="Food">Food</option>
+              <option value="Transportation">Transportation</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Bills & Utilities">Bills & Utilities</option>
+              <option value="Health">Health</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-control">
+            <label for="amount">Amount <span>*</span></label>
+            <input
+              type="number"
+              id="amount"
+              min="0.01"
+              step="0.01"
+              placeholder="0.00"
+              required
+            />
+          </div>
+        </div>
+
+        <div id="form-error" class="form-error" role="alert"></div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn primary-btn">
+            Add Transaction
+          </button>
+          <button type="reset" id="reset-btn" class="btn ghost-btn">
+            Clear
+          </button>
+        </div>
+      </form>
+    </section>
+    <section class="transactions-section">
+      <div class="transactions-header">
+        <h2>Transactions</h2>
+        <div class="transactions-controls">
+          <div class="control-group">
+            <label for="filter-type">Type</label>
+            <select id="filter-type">
+              <option value="all">All</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="filter-category">Category</label>
+            <select id="filter-category">
+              <option value="all">All</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="search-text">Search</label>
+            <input
+              type="text"
+              id="search-text"
+              placeholder="Description contains..."
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="transactions-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Type</th>
+              <th class="right">Amount</th>
+              <th class="center">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="transactions-body">
+          </tbody>
+        </table>
+        <p id="empty-state" class="empty-state">No transactions yet. Add your first one above.</p>
+      </div>
+    </section>
+    <section class="analytics-section">
+      <div class="card chart-card">
+        <div class="chart-header">
+          <h2>Expense Breakdown by Category</h2>
+          <span class="chart-subtitle">Only expenses are included in this chart</span>
+        </div>
+        <canvas id="expense-chart" width="400" height="300"></canvas>
+        <div id="chart-legend" class="chart-legend"></div>
+      </div>
+
+      <div class="card io-card">
+        <h2>Backup & Restore</h2>
+        <p class="io-text">
+          Export your data as JSON or import it later on any device.
+        </p>
+        <div class="io-actions">
+          <button id="export-btn" class="btn secondary-btn">Export JSON</button>
+
+          <label class="btn ghost-btn file-label">
+            Import JSON
+            <input type="file" id="import-input" accept="application/json" hidden />
+          </label>
+        </div>
+        <p id="io-message" class="io-message"></p>
+      </div>
+    </section>
+<section class="settings-section">
+  <div class="card">
+    <h2>Monthly Budget</h2>
+    <input 
+      type="number" 
+      id="budget-input" 
+      placeholder="Enter your monthly budget" 
+    />
+    <p id="budget-warning"></p>
+  </div>
+
+  <div class="card">
+    <h2>Appearance</h2>
+    <button id="theme-toggle" class="btn secondary-btn">
+      Toggle Light / Dark Mode
+    </button>
+  </div>
+</section>
+
+
+    <footer class="app-footer">
+      <p>Expense Tracker &middot; Built with HTML, CSS &amp; JavaScript</p>
+    </footer>
+  </div>
+  <div class="control-group">
+  <label for="filter-period">Period</label>
+  <select id="filter-period">
+    <option value="all">All Time</option>
+    <option value="month">This Month</option>
+    <option value="year">This Year</option>
+  </select>
+</div>
+    <button onclick="exportCSV()">Export CSV</button>
+
+  <script src="app.js"></script>
+</body>
+</html>
